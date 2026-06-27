@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechMarket - Achat d'Ordinateurs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">TechMarket</div>
+        <nav>
+            <ul>
+                <li><a href="#" class="nav-link active" data-target="accueil">Accueil</a></li>
+                <li><a href="#" class="nav-link" data-target="produits">Boutique</a></li>
+                <li><a href="#" class="nav-link" data-target="promotions">Promotions</a></li>
+                <li><a href="#" class="nav-link" data-target="a-propos">À Propos</a></li>
+                <li><a href="#" class="nav-link" data-target="avis">Avis</a></li>
+                <li><a href="#" class="nav-link" data-target="contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        
+        <section id="accueil" class="page-section active">
+            <div class="hero">
+                <h1>Trouvez l'ordinateur de vos rêves</h1>
+                <p>Performance, design et fiabilité au meilleur prix.</p>
+            </div>
+            
+            <div class="carousel-container">
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=800&auto=format&fit=crop&q=60" alt="Ordinateur Portable Premium">
+                    <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=800&auto=format&fit=crop&q=60" alt="Configuration Setup Gaming">
+                    <img src="https://images.unsplash.com/photo-1618424181497-157f25b6ddd5?w=800&auto=format&fit=crop&q=60" alt="PC de bureau Pro">
+                </div>
+                <button class="carousel-btn prev">&#10094;</button>
+                <button class="carousel-btn next">&#10095;</button>
+            </div>
+        </section>
+
+        <section id="produits" class="page-section">
+            <h2>Notre Catalogue d'Ordinateurs</h2>
+            <div class="grid-produits">
+                <div class="carte-produit">
+                    <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500&auto=format&fit=crop&q=60" alt="PC Portable">
+                    <h3>UltraBook Pro 14"</h3>
+                    <p class="prix">899 €</p>
+                    <button class="btn-acheter">Ajouter au panier</button>
+                </div>
+                <div class="carte-produit">
+                    <img src="https://images.unsplash.com/photo-1603481588273-2f908a9a7a1b?w=500&auto=format&fit=crop&q=60" alt="PC Gaming">
+                    <h3>PC Gaming CyberStorm</h3>
+                    <p class="prix">1 499 €</p>
+                    <button class="btn-acheter">Ajouter au panier</button>
+                </div>
+                <div class="carte-produit">
+                    <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=500&auto=format&fit=crop&q=60" alt="All-in-One">
+                    <h3>Station Bureau iMac Pro</h3>
+                    <p class="prix">1 249 €</p>
+                    <button class="btn-acheter">Ajouter au panier</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="promotions" class="page-section">
+            <h2>Offres Éclairs & Promotions</h2>
+            <div class="promo-box">
+                <h3>-20% sur la gamme Gaming</h3>
+                <p>Utilisez le code <strong>GAMER20</strong> avant ce soir minuit !</p>
+            </div>
+        </section>
+
+        <section id="a-propos" class="page-section">
+            <h2>Qui sommes-nous ?</h2>
+            <p>Depuis 2020, TechMarket est le leader de la vente d'ordinateurs reconditionnés et neufs de haute qualité. Notre mission est de rendre l'informatique performante accessible à tous.</p>
+        </section>
+
+        <section id="avis" class="page-section">
+            <h2>Ce que disent nos clients</h2>
+            <div class="avis-container">
+                <div class="avis-carte">
+                    <p>"Service client au top et PC gaming reçu ultra rapidement !"</p>
+                    <h4>- Marc L.</h4>
+                </div>
+                <div class="avis-carte">
+                    <p>"L'ordinateur portable pour mes études fonctionne à merveille."</p>
+                    <h4>- Sophie K.</h4>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="page-section">
+            <h2>Contactez-nous</h2>
+            <form class="form-contact" onsubmit="event.preventDefault(); alert('Message envoyé !');">
+                <input type="text" placeholder="Votre nom" required>
+                <input type="email" placeholder="Votre email" required>
+                <textarea placeholder="Votre message" rows="5" required></textarea>
+                <button type="submit" class="btn-acheter">Envoyer</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 TechMarket - Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        // 1. GESTION DE LA NAVIGATION (Système Multi-pages)
+        const links = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('.page-section');
+
+        links.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Retirer la classe active des liens et sections
+                links.forEach(l => l.classList.remove('active'));
+                sections.forEach(s => s.classList.remove('active'));
+
+                // Ajouter la classe active au lien cliqué
+                link.classList.add('active');
+                
+                // Afficher la section cible
+                const targetId = link.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+
+        // 2. GESTION DU CARROUSEL D'IMAGES
+        const slide = document.querySelector('.carousel-slide');
+        const images = document.querySelectorAll('.carousel-slide img');
+        const prevBtn = document.querySelector('.carousel-btn.prev');
+        const nextBtn = document.querySelector('.carousel-btn.next');
+
+        let index = 0;
+
+        function changerImage() {
+            if (index > images.length - 1) index = 0;
+            if (index < 0) index = images.length - 1;
+            slide.style.transform = `translateX(${-index * 100}%)`;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            index++;
+            changerImage();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            index--;
+            changerImage();
+        });
+
+        // Défilement automatique toutes les 4 secondes
+        setInterval(() => {
+            index++;
+            changerImage();
+        }, 4000);
+    </script>
+</body>
+</html>
